@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+/* Global liveliness: smooth, snappy transitions everywhere without having
+   to touch every component file. Wrapped in @layer base so any more
+   specific utility class on a given element (e.g. a custom duration) still
+   correctly overrides these defaults. */
+@layer base {
+  button, a, input, select, textarea {
+    @apply transition-all duration-150 ease-out;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    @apply outline-none ring-2 ring-brand-400 border-brand-400;
+  }
+}
+
+/* Subtle lift on interactive cards/rows */
+.card-hover {
+  @apply transition-shadow duration-200 hover:shadow-md;
+}
+
+/* Nicer, thinner scrollbars (Webkit) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
